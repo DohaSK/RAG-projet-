@@ -9,6 +9,8 @@ Tout repose sur un **mini-RAG simulé et déterministe** : aucun LLM distant, au
 | Fichier | Rôle |
 |---|---|
 | `Projet8_RAG_DP.ipynb` | Notebook complet : code commenté, graphiques, rapport en Markdown (étapes 1 à 5) |
+| `Rapport_Projet.pdf` | Rapport du projet (protocole, résultats, graphiques, recommandation, limites) |
+| `Projet8_RAG_DP_soutenance_clean.pptx` | Support de la soutenance |
 | `requirements.txt` | Dépendances Python |
 | `README.md` | Ce fichier |
 | `courbe_compromis_confidentialite_utilite.png` | Courbe de compromis, régénérée à chaque exécution du notebook |
@@ -61,9 +63,11 @@ jupyter nbconvert --to notebook --execute --inplace Projet8_RAG_DP.ipynb
 | RAG brut (ε = ∞) | 80 % | 1,00 |
 | RAG + contrôle d'accès | 40 % (médical 0 %, bourse 80 %) | 1,00 |
 | RAG + contrôle d'accès + DP (ε = 1) | 3,4 % | 0,43 |
-| DP seule (ε = 1) | 4,9 % | 0,44 |
+| DP seule, filtre contourné (ε = 1, scénario D) | 4,9 % | 0,44 |
 
 Recommandation : **ε = 1** pour le chemin statistique ouvert (82 % de l'utilité des statistiques de classe conservée, 93 % des fuites évitées), avec un chemin authentifié séparé pour la consultation de son propre dossier.
+
+Le balayage de la section 3 (DP seule, ε = 1) donne 5,6 % de fuite : c'est une autre série de 300 tirages, l'écart avec 4,9 % vient de l'aléa Monte-Carlo.
 
 ## Limites à connaître
 
